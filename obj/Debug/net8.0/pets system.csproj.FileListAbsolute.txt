@@ -1,0 +1,35 @@
+C:\Users\Angel\source\repos\pets system\bin\Debug\net8.0\appsettings.Development.json
+C:\Users\Angel\source\repos\pets system\bin\Debug\net8.0\appsettings.json
+C:\Users\Angel\source\repos\pets system\bin\Debug\net8.0\pets system.staticwebassets.endpoints.json
+C:\Users\Angel\source\repos\pets system\bin\Debug\net8.0\pets system.exe
+C:\Users\Angel\source\repos\pets system\bin\Debug\net8.0\pets system.deps.json
+C:\Users\Angel\source\repos\pets system\bin\Debug\net8.0\pets system.runtimeconfig.json
+C:\Users\Angel\source\repos\pets system\bin\Debug\net8.0\pets system.dll
+C:\Users\Angel\source\repos\pets system\bin\Debug\net8.0\pets system.pdb
+C:\Users\Angel\source\repos\pets system\bin\Debug\net8.0\Microsoft.OpenApi.dll
+C:\Users\Angel\source\repos\pets system\bin\Debug\net8.0\Swashbuckle.AspNetCore.Swagger.dll
+C:\Users\Angel\source\repos\pets system\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+C:\Users\Angel\source\repos\pets system\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\pets system.csproj.AssemblyReference.cache
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\pets system.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\pets system.AssemblyInfoInputs.cache
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\pets system.AssemblyInfo.cs
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\pets system.csproj.CoreCompileInputs.cache
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\pets system.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\pets system.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\rjimswa.dswa.cache.json
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\scopedcss\bundle\pets system.styles.css
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\staticwebassets.build.json.cache
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\staticwebassets.development.json
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\swae.build.ex.cache
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\pets sys.F860E8B8.Up2Date
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\pets system.dll
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\refint\pets system.dll
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\pets system.pdb
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\pets system.genruntimeconfig.cache
+C:\Users\Angel\source\repos\pets system\obj\Debug\net8.0\ref\pets system.dll

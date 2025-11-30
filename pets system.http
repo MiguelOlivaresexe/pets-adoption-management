@@ -1,0 +1,6 @@
+@pets_system_HostAddress = http://localhost:5064
+
+GET {{pets_system_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
