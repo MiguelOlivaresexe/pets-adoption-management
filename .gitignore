@@ -1,0 +1,34 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+bin/
+obj/
+
+# Packages
+*.nupkg
+*.snupkg
+*.dll
+*.exe
+
+# Rider
+.idea/
+*.iml
+
+# Node.js
+node_modules/
+
+# Sass
+*.css
+
+# EF Core Migrations
+Migrations/
+
+# Other
+initial_migration.sql

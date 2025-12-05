@@ -1,0 +1,15 @@
+namespace pets_system
+{
+    public class Owner
+    {
+        public int Id { get; set; }
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+        public string Address { get; set; }
+        public string Phone { get; set; }
+        public string Email { get; set; }
+
+        // Propiedad de navegación para la relación uno a muchos con Pet
+        public ICollection<Pet> Pets { get; set; }
+    }
+}

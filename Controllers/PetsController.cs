@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using pets_system; // Importar el namespace donde se encuentra la clase Pet
+using pets_system.Services; // Importar el namespace de los servicios
 
 namespace pets_system.Controllers
 {
@@ -7,31 +8,35 @@ namespace pets_system.Controllers
     [Route("[controller]")]
     public class PetsController : ControllerBase
     {
-        private static List<Pet> _pets = new List<Pet>
-        {
-            new Pet { Id = 1, Name = "Buddy", Species = "Dog", Breed = "Golden Retriever", DateOfBirth = new DateOnly(2019, 5, 10) },
-            new Pet { Id = 2, Name = "Whiskers", Species = "Cat", Breed = "Siamese", DateOfBirth = new DateOnly(2020, 1, 15) }
-        };
-        private static int _nextId = 3;
-
         private readonly ILogger<PetsController> _logger;
+        private readonly IPetService _petService;
 
-        public PetsController(ILogger<PetsController> logger)
+        public PetsController(ILogger<PetsController> logger, IPetService petService)
         {
             _logger = logger;
+            _petService = petService;
         }
 
+        /// <summary>
+        /// Obtiene una lista de todas las mascotas.
+        /// </summary>
+        /// <returns>Una lista de objetos Pet.</returns>
         [HttpGet]
-        public IEnumerable<Pet> Get()
+        public async Task<IEnumerable<Pet>> Get()
         {
             _logger.LogInformation("Getting all pets.");
-            return _pets;
+            return await _petService.GetAllPetsAsync();
         }
 
+        /// <summary>
+        /// Obtiene una mascota por su ID.
+        /// </summary>
+        /// <param name="id">El ID de la mascota a obtener.</param>
+        /// <returns>Un objeto Pet si se encuentra, de lo contrario, NotFound.</returns>
         [HttpGet("{id}")]
-        public ActionResult<Pet> Get(int id)
+        public async Task<ActionResult<Pet>> Get(int id)
         {
-            var pet = _pets.FirstOrDefault(p => p.Id == id);
+            var pet = await _petService.GetPetByIdAsync(id);
             if (pet == null)
             {
                 _logger.LogWarning($"Pet with ID {id} not found.");
@@ -41,54 +46,65 @@ namespace pets_system.Controllers
             return pet;
         }
 
+        /// <summary>
+        /// Crea una nueva mascota.
+        /// </summary>
+        /// <param name="newPet">El objeto Pet a crear.</param>
+        /// <returns>La mascota creada con su ID.</returns>
         [HttpPost]
-        public ActionResult<Pet> Post([FromBody] Pet newPet)
+        public async Task<ActionResult<Pet>> Post([FromBody] Pet newPet)
         {
             if (newPet == null)
             {
                 return BadRequest("Pet data is null.");
             }
 
-            newPet.Id = _nextId++;
-            _pets.Add(newPet);
-            _logger.LogInformation($"Created new pet with ID {newPet.Id}.");
-            return CreatedAtAction(nameof(Get), new { id = newPet.Id }, newPet);
+            var createdPet = await _petService.AddPetAsync(newPet);
+            _logger.LogInformation($"Created new pet with ID {createdPet.Id}.");
+            return CreatedAtAction(nameof(Get), new { id = createdPet.Id }, createdPet);
         }
 
+        /// <summary>
+        /// Actualiza una mascota existente.
+        /// </summary>
+        /// <param name="id">El ID de la mascota a actualizar.</param>
+        /// <param name="updatedPet">El objeto Pet con los datos actualizados.</param>
+        /// <returns>NoContent si la actualización es exitosa, BadRequest o NotFound si falla.</returns>
         [HttpPut("{id}")]
-        public IActionResult Put(int id, [FromBody] Pet updatedPet)
+        public async Task<IActionResult> Put(int id, [FromBody] Pet updatedPet)
         {
             if (updatedPet == null || id != updatedPet.Id)
             {
                 return BadRequest("Pet data is invalid or ID mismatch.");
             }
 
-            var existingPet = _pets.FirstOrDefault(p => p.Id == id);
+            var existingPet = await _petService.GetPetByIdAsync(id);
             if (existingPet == null)
             {
                 _logger.LogWarning($"Pet with ID {id} not found for update.");
                 return NotFound();
             }
 
-            existingPet.Name = updatedPet.Name;
-            existingPet.Species = updatedPet.Species;
-            existingPet.Breed = updatedPet.Breed;
-            existingPet.DateOfBirth = updatedPet.DateOfBirth;
+            await _petService.UpdatePetAsync(updatedPet);
             _logger.LogInformation($"Updated pet with ID {id}.");
             return NoContent();
         }
 
+        /// <summary>
+        /// Elimina una mascota por su ID.
+        /// </summary>
+        /// <param name="id">El ID de la mascota a eliminar.</param>
+        /// <returns>NoContent si la eliminación es exitosa, NotFound si la mascota no existe.</returns>
         [HttpDelete("{id}")]
-        public IActionResult Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
-            var petToRemove = _pets.FirstOrDefault(p => p.Id == id);
-            if (petToRemove == null)
+            var result = await _petService.DeletePetAsync(id);
+            if (!result)
             {
                 _logger.LogWarning($"Pet with ID {id} not found for deletion.");
                 return NotFound();
             }
 
-            _pets.Remove(petToRemove);
             _logger.LogInformation($"Deleted pet with ID {id}.");
             return NoContent();
         }
